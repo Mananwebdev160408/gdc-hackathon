@@ -76,73 +76,81 @@ export default function AssetDetailPage() {
       <div className="grid lg:grid-cols-3 gap-8">
         {/* Left Column: Intelligence HUD */}
         <div className="lg:col-span-2 space-y-8">
-          {/* Fingerprint Visualization */}
-          <Card className="bg-primary-700/30 border-primary-600/50 overflow-hidden">
-            <CardHeader className="border-b border-primary-600/50 bg-primary-800/20">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <Fingerprint className="h-5 w-5 text-accent-primary" />
-                  <CardTitle className="text-lg font-display italic tracking-wider uppercase">Media Fingerprint HUD</CardTitle>
-                </div>
-                <Badge variant="outline" className="text-accent-primary border-accent-primary/50 font-mono text-[9px]">AI VERIFIED</Badge>
-              </div>
-            </CardHeader>
-            <CardContent className="p-8">
-              <div className="grid md:grid-cols-2 gap-12">
-                {/* pHash Visual */}
-                <div className="space-y-6">
-                  <div>
-                    <h4 className="text-[10px] uppercase font-bold text-primary-400 tracking-[0.2em] mb-4">Perceptual Hash (pHash)</h4>
-                    <div className="grid grid-cols-8 gap-1.5">
-                      {Array.from({ length: 64 }).map((_, i) => (
-                        <motion.div 
-                          key={i}
-                          initial={{ opacity: 0.3 }}
-                          animate={{ opacity: [0.3, 0.8, 0.3] }}
-                          transition={{ duration: 2, repeat: Infinity, delay: Math.random() * 2 }}
-                          className={cn(
-                            "aspect-square rounded-[2px] border border-white/5",
-                            Math.random() > 0.6 ? "bg-accent-primary shadow-[0_0_8px_var(--color-accent-primary)]" : "bg-primary-800"
-                          )}
-                        />
-                      ))}
-                    </div>
-                    <p className="mt-4 font-mono text-[10px] text-primary-500 break-all bg-black/30 p-2 rounded">
-                      SHA-256: 8f9a2b7c4d1e0f6b5a3d7e8f9a2b7c4d1e0f6b5a3d7e8f9a2b7c4d1e0f6b5a3d
-                    </p>
+          {/* Fingerprint & Evidence HUD */}
+          <div className="grid md:grid-cols-2 gap-8">
+            <Card className="bg-primary-700/30 border-primary-600/50 overflow-hidden h-full">
+              <CardHeader className="border-b border-primary-600/50 bg-primary-800/20 py-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Fingerprint className="h-4 w-4 text-accent-primary" />
+                    <CardTitle className="text-xs font-display italic tracking-wider uppercase text-white">Neural Signature</CardTitle>
                   </div>
+                  <Badge variant="outline" className="text-[8px] font-mono border-accent-primary/30 text-accent-primary">VERIFIED</Badge>
                 </div>
+              </CardHeader>
+              <CardContent className="p-6">
+                <div className="grid grid-cols-8 gap-1 mb-4">
+                  {Array.from({ length: 32 }).map((_, i) => (
+                    <motion.div 
+                      key={i}
+                      initial={{ opacity: 0.3 }}
+                      animate={{ opacity: [0.3, 0.8, 0.3] }}
+                      transition={{ duration: 2, repeat: Infinity, delay: Math.random() * 2 }}
+                      className={cn(
+                        "aspect-square rounded-[1px]",
+                        Math.random() > 0.7 ? "bg-accent-primary shadow-[0_0_4px_var(--color-accent-primary)]" : "bg-primary-800"
+                      )}
+                    />
+                  ))}
+                </div>
+                <div className="space-y-4">
+                  {[
+                    { label: "Neural Match Confidence", val: 99.8 },
+                    { label: "Crop Resistance Level", val: 84.2 },
+                  ].map((feature) => (
+                    <div key={feature.label} className="space-y-1">
+                      <div className="flex justify-between text-[10px] font-mono">
+                        <span className="text-primary-400">{feature.label}</span>
+                        <span className="text-accent-primary">{feature.val}%</span>
+                      </div>
+                      <Progress value={feature.val} className="h-1" />
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
 
-                {/* CNN Embedding Visual */}
-                <div className="space-y-6">
-                  <div>
-                    <h4 className="text-[10px] uppercase font-bold text-primary-400 tracking-[0.2em] mb-4">CNN Feature Vectors</h4>
-                    <div className="space-y-4">
-                      {[
-                        { label: "Temporal Motion", val: 92 },
-                        { label: "Chroma Variance", val: 78 },
-                        { label: "Edge Consistency", val: 85 },
-                      ].map((feature) => (
-                        <div key={feature.label} className="space-y-1.5">
-                          <div className="flex justify-between text-[10px] font-mono">
-                            <span className="text-primary-300">{feature.label}</span>
-                            <span className="text-secondary-400">{feature.val}%</span>
-                          </div>
-                          <Progress value={feature.val} className="h-1 lg:h-1.5" />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="p-4 rounded-lg bg-accent-primary/5 border border-accent-primary/20 flex gap-3 items-center">
-                    <Cpu className="h-8 w-8 text-accent-primary shrink-0 opacity-50" />
-                    <p className="text-[10px] text-primary-300 leading-tight">
-                      CNN Embedding generated via <span className="text-white font-bold">ResNet-50</span> feature extractor. Optimized for crop-resistant matching.
-                    </p>
-                  </div>
+            <Card className="bg-primary-700/30 border-primary-600/50 overflow-hidden h-full border-r-accent-primary/30 border-r-2">
+              <CardHeader className="border-b border-primary-600/50 bg-primary-800/20 py-4">
+                <div className="flex items-center gap-2">
+                  <Activity className="h-4 w-4 text-accent-danger" />
+                  <CardTitle className="text-xs font-display italic tracking-wider uppercase text-white">Live Evidence Match</CardTitle>
                 </div>
-              </div>
-            </CardContent>
-          </Card>
+              </CardHeader>
+              <CardContent className="p-4 flex flex-col items-center justify-center min-h-[160px] relative group">
+                <div className="flex gap-4 w-full h-full relative z-10">
+                   <div className="flex-1 aspect-square bg-primary-900/80 rounded border border-primary-600/50 flex flex-col items-center justify-center p-2 text-center">
+                      <div className="h-full w-full bg-primary-700 flex items-center justify-center text-[8px] text-primary-500 font-bold border border-white/5 mb-1">ORIGINAL</div>
+                      <span className="text-[7px] font-mono text-primary-400">HASH: 8f9a...</span>
+                   </div>
+                   <div className="flex flex-col items-center justify-center">
+                      <div className="h-px w-6 bg-accent-danger animate-pulse shadow-[0_0_8px_var(--color-accent-danger)]" />
+                      <span className="text-[8px] font-black text-accent-danger mt-1">98%</span>
+                   </div>
+                   <div className="flex-1 aspect-square bg-accent-danger/5 rounded border border-accent-danger/30 flex flex-col items-center justify-center p-2 text-center ring-1 ring-accent-danger/20">
+                      <div className="h-full w-full bg-accent-danger/10 flex items-center justify-center text-[8px] text-accent-danger font-bold border border-accent-danger/20 mb-1">DETECTED</div>
+                      <span className="text-[7px] font-mono text-accent-danger">MATCH_ID: 4x2</span>
+                   </div>
+                </div>
+                {/* Scanning line overlay */}
+                <motion.div 
+                   animate={{ left: ["0%", "100%", "0%"] }}
+                   transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+                   className="absolute inset-y-0 w-px bg-accent-danger/40 z-20 pointer-events-none" 
+                />
+              </CardContent>
+            </Card>
+          </div>
 
           {/* Virality & Spread Map */}
           <Card className="bg-primary-700/30 border-primary-600/50 overflow-hidden">

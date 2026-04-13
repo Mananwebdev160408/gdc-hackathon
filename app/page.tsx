@@ -42,6 +42,8 @@ const itemVariants = {
   visible: { y: 0, opacity: 1 }
 };
 
+import { ThemeToggle } from "@/components/ThemeToggle"
+
 export default function LandingPage() {
   const [isScrolled, setIsScrolled] = React.useState(false);
 
@@ -52,30 +54,31 @@ export default function LandingPage() {
   }, []);
 
   return (
-    <div className="bg-primary-800 min-h-screen text-primary-50 selection:bg-accent-primary/30 font-body overflow-x-hidden">
+    <div className="bg-background min-h-screen text-foreground selection:bg-accent-primary/30 font-body overflow-x-hidden">
       {/* Navigation */}
       <nav className={cn(
         "fixed top-0 w-full z-50 transition-all duration-300 px-8 py-5",
-        isScrolled ? "bg-primary-800/80 backdrop-blur-xl border-b border-primary-600/30" : "bg-transparent"
+        isScrolled ? "bg-background/80 backdrop-blur-xl border-b border-primary-500/30" : "bg-transparent"
       )}>
         <div className="max-w-screen-2xl mx-auto flex justify-between items-center">
           <Link href="/" className="flex items-center gap-2 group">
              <div className="h-10 w-10 flex items-center justify-center rounded-lg gradient-primary shadow-glow group-hover:scale-110 transition-transform">
                 <Shield className="h-6 w-6 text-white" />
              </div>
-             <span className="text-2xl font-black font-display text-white tracking-tighter italic uppercase">
+             <span className="text-2xl font-black font-display text-foreground tracking-tighter italic uppercase">
                DAP<span className="text-accent-primary">.Pro</span>
              </span>
           </Link>
 
           <div className="hidden md:flex gap-10 items-center">
-            <Link className="text-sm font-medium text-primary-300 hover:text-accent-primary transition-colors" href="#features">Technology</Link>
-            <Link className="text-sm font-medium text-primary-300 hover:text-accent-primary transition-colors" href="#intelligence">Intelligence</Link>
-            <Link className="text-sm font-medium text-primary-300 hover:text-accent-primary transition-colors" href="#pricing">Pricing</Link>
+            <Link className="text-sm font-medium text-primary-400 hover:text-accent-primary transition-colors" href="#features">Technology</Link>
+            <Link className="text-sm font-medium text-primary-400 hover:text-accent-primary transition-colors" href="#intelligence">Intelligence</Link>
+            <Link className="text-sm font-medium text-primary-400 hover:text-accent-primary transition-colors" href="#pricing">Pricing</Link>
           </div>
 
           <div className="flex items-center gap-6">
-            <Link href="/dashboard" className="hidden sm:block text-sm font-bold text-primary-300 hover:text-white transition-colors">Sign In</Link>
+            <ThemeToggle />
+            <Link href="/dashboard" className="hidden sm:block text-sm font-bold text-primary-400 hover:text-accent-primary transition-colors">Sign In</Link>
             <Button className="gradient-primary text-white font-extrabold px-6 py-2.5 rounded-md shadow-lg shadow-accent-primary/20" asChild>
                <Link href="/dashboard">Request Access</Link>
             </Button>
@@ -83,10 +86,11 @@ export default function LandingPage() {
         </div>
       </nav>
 
+
       <main>
         {/* Hero Section */}
         <section className="relative min-h-screen flex flex-col items-center justify-center pt-32 pb-20 px-6 overflow-hidden">
-          {/* Obsidian Radial Glows */}
+          {/* Lexic Radial Glows */}
           <div className="absolute top-[10%] right-[-10%] w-[800px] h-[800px] bg-accent-primary/10 rounded-full blur-[150px] pointer-events-none" />
           <div className="absolute bottom-[10%] left-[-10%] w-[800px] h-[800px] bg-accent-secondary/5 rounded-full blur-[150px] pointer-events-none" />
           
@@ -97,7 +101,7 @@ export default function LandingPage() {
               transition={{ duration: 0.5 }}
             >
               <Badge variant="success" className="px-6 py-1.5 uppercase tracking-[0.2em] italic text-[10px] border-accent-primary/20 bg-accent-primary/5">
-                The Obsidian Shield Initiative
+                The Lexic Initiative
               </Badge>
             </motion.div>
 
@@ -105,7 +109,7 @@ export default function LandingPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              className="text-6xl md:text-8xl font-black font-display tracking-tight leading-[0.95] text-white italic uppercase"
+              className="text-6xl md:text-8xl font-black font-display tracking-tight leading-[0.95] text-primary-50 italic uppercase"
             >
               Bulletproof <br />
               <span className="text-accent-primary">Media Sovereignty</span>
@@ -182,7 +186,7 @@ export default function LandingPage() {
         {/* Feature Bento Grid */}
         <section id="features" className="py-40 px-6 max-w-7xl mx-auto">
           <div className="mb-20 space-y-4">
-            <h2 className="text-4xl md:text-6xl font-black font-display italic uppercase text-white tracking-tight">Core Technology</h2>
+            <h2 className="text-4xl md:text-6xl font-black font-display italic uppercase text-primary-50 tracking-tight">Core Technology</h2>
             <div className="w-24 h-2 gradient-primary rounded-full" />
           </div>
 
@@ -201,7 +205,7 @@ export default function LandingPage() {
                       <Fingerprint className="h-8 w-8 text-accent-primary" />
                    </div>
                    <div className="space-y-4">
-                      <h3 className="text-3xl md:text-5xl font-black font-display italic uppercase text-white leading-tight">AI Media <br /> Fingerprinting</h3>
+                      <h3 className="text-3xl md:text-5xl font-black font-display italic uppercase text-primary-50 leading-tight">AI Media <br /> Fingerprinting</h3>
                       <p className="text-primary-300 text-lg leading-relaxed max-w-md font-body">
                          Generate unique neural hashes that survive aggressive crops, aspect ratio changes, and heavy re-compression filters. Our CNN features detect content with 99.9% accuracy.
                       </p>
@@ -224,7 +228,7 @@ export default function LandingPage() {
                       <Radar className="h-7 w-7 text-accent-secondary" />
                    </div>
                    <div>
-                      <h3 className="text-2xl font-black font-display italic uppercase text-white mb-4">Autonomous <br /> Web Scrapers</h3>
+                      <h3 className="text-2xl font-black font-display italic uppercase text-primary-50 mb-4">Autonomous <br /> Web Scrapers</h3>
                       <p className="text-primary-400 text-sm leading-relaxed font-body">
                          Instant scanning across YouTube, Instagram, X (Twitter), TikTok, and private high-velocity telegram channels.
                       </p>
@@ -285,7 +289,7 @@ export default function LandingPage() {
                  <div className="space-y-10">
                     <div className="space-y-4">
                        <span className="text-accent-primary font-bold tracking-[0.3em] uppercase text-xs">Command Center v2.4</span>
-                       <h2 className="text-5xl md:text-7xl font-black font-display italic uppercase text-white leading-tight">Global Threat <br /> Matrix</h2>
+                       <h2 className="text-5xl md:text-7xl font-black font-display italic uppercase text-primary-50 leading-tight">Global Threat <br /> Matrix</h2>
                        <p className="text-primary-300 text-lg leading-relaxed font-body max-w-xl">
                           Monitor unauthorized distributions via our real-time Virality Map. Identify hotspots of leaked content and trigger automated takedowns from a single HUD.
                        </p>
@@ -375,7 +379,7 @@ export default function LandingPage() {
            
            {/* FAQ Section */}
            <div className="max-w-3xl mx-auto space-y-16">
-              <h2 className="text-4xl font-black font-display italic uppercase text-center text-white tracking-widest underline decoration-accent-primary decoration-4 underline-offset-8">Vigilance Center FAQ</h2>
+              <h2 className="text-4xl font-black font-display italic uppercase text-center text-primary-50 tracking-widest underline decoration-accent-primary decoration-4 underline-offset-8">Vigilance Center FAQ</h2>
               <div className="space-y-4">
                  {[
                    { q: "How fast is the detection?", a: "Our AI engines scan millions of hours of content across social platforms in near real-time,Typically flagging unauthorized uploads within seconds of appearing." },
@@ -409,7 +413,7 @@ export default function LandingPage() {
                        <span className="text-accent-primary">Protect Now.</span>
                     </h2>
                     <p className="text-xl text-primary-300 max-w-2xl mx-auto leading-relaxed font-body">
-                       Join the world&apos;s leading sports media organizations in securing their most valuable digital properties with the Obsidian Shield.
+                       Join the world's leading sports media organizations in securing their most valuable digital properties with Lexic.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-6 justify-center pt-8">
                        <Button size="xl" className="gradient-primary text-white font-black text-2xl px-16 py-7 rounded-2xl shadow-emerald-500/20 shadow-2xl hover:scale-105 transition-transform duration-300">
@@ -460,7 +464,7 @@ export default function LandingPage() {
             </div>
             
             <div className="text-[10px] font-mono text-primary-600">
-               © 2024 OBSIDIAN SHIELD INITIATIVE. <br />
+               © 2024 LEXIC INITIATIVE. <br />
                VERSION 2.4.0_REV5_RELEASE
             </div>
          </div>

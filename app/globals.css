@@ -1,25 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  /* Primary Colors */
-  --color-primary-900: #0c1222;      /* Deepest background */
-  --color-primary-800: #111827;     /* Main background */
-  --color-primary-700: #1f2937;     /* Card backgrounds */
-  --color-primary-600: #374151;     /* Elevated surfaces */
-  --color-primary-500: #4b5563;    /* Borders, dividers */
-  --color-primary-400: #6b7280;     /* Secondary text */
-  --color-primary-300: #9ca3af;     /* Placeholder text */
-  --color-primary-200: #d1d5db;     /* Disabled states */
-  --color-primary-100: #f3f4f6;      /* Light backgrounds */
-  --color-primary-50: #f9fafb;      /* White alternative */
+  /* Primary Colors (Light Mode Defaults) */
+  --color-primary-950: #ffffff;
+  --color-primary-900: #f9fafb;      /* Lightest background */
+  --color-primary-800: #f3f4f6;      /* Main background */
+  --color-primary-700: #e5e7eb;      /* Card backgrounds */
+  --color-primary-600: #d1d5db;      /* Elevated surfaces */
+  --color-primary-500: #9ca3af;      /* Borders, dividers */
+  --color-primary-400: #6b7280;      /* Secondary text */
+  --color-primary-300: #4b5563;      /* Placeholder text */
+  --color-primary-200: #374151;      /* Disabled states */
+  --color-primary-100: #1f2937;      /* Dark backgrounds */
+  --color-primary-50: #111827;       /* Black alternative */
 
-  /* Accent Colors - Sports Theme */
-  --color-accent-primary: #10b981;   /* Emerald - Success, active states */
-  --color-accent-secondary: #06b6d4; /* Cyan - Links, info */
-  --color-accent-tertiary: #f59e0b;  /* Amber - Warnings, pending */
-  --color-accent-danger: #ef4444;    /* Red - Errors, critical */
-  --color-accent-purple: #8b5cf6;    /* Purple - Analytics, premium */
-  --color-accent-orange: #f97316;   /* Orange - Highlights, alerts */
+  /* Accent Colors - Sports Theme (Brand consistency) */
+  --color-accent-primary: #059669;   /* Emerald - Success, active states */
+  --color-accent-secondary: #0891b2; /* Cyan - Links, info */
+  --color-accent-tertiary: #d97706;  /* Amber - Warnings, pending */
+  --color-accent-danger: #dc2626;    /* Red - Errors, critical */
+  --color-accent-purple: #7c3aed;    /* Purple - Analytics, premium */
+  --color-accent-orange: #ea580c;    /* Orange - Highlights, alerts */
 
   /* Semantic Colors */
   --color-success: var(--color-accent-primary);
@@ -29,11 +30,11 @@
   --color-premium: var(--color-accent-purple);
 
   /* Background Variations */
-  --bg-primary: var(--color-primary-800);
-  --bg-secondary: var(--color-primary-700);
-  --bg-tertiary: var(--color-primary-600);
-  --bg-elevated: rgba(31, 41, 55, 0.8);
-  --bg-glass: rgba(17, 24, 39, 0.7);
+  --bg-primary: var(--color-primary-900);
+  --bg-secondary: var(--color-primary-800);
+  --bg-tertiary: var(--color-primary-700);
+  --bg-elevated: rgba(255, 255, 255, 0.8);
+  --bg-glass: rgba(255, 255, 255, 0.7);
 
   /* Spacing System (4px base) */
   --space-1: 0.25rem;
@@ -57,9 +58,44 @@
   --layout-2xl: 4rem;
 
   /* Theme Defaults for Tailwind */
+  --background: var(--color-primary-950);
+  --foreground: var(--color-primary-50);
+}
+
+.dark {
+  /* Primary Colors (Dark Mode Overrides) */
+  --color-primary-950: #0c1222;
+  --color-primary-900: #0c1222;      /* Deepest background */
+  --color-primary-800: #111827;      /* Main background */
+  --color-primary-700: #1f2937;      /* Card backgrounds */
+  --color-primary-600: #374151;      /* Elevated surfaces */
+  --color-primary-500: #4b5563;      /* Borders, dividers */
+  --color-primary-400: #6b7280;      /* Secondary text */
+  --color-primary-300: #9ca3af;      /* Placeholder text */
+  --color-primary-200: #d1d5db;      /* Disabled states */
+  --color-primary-100: #f3f4f6;      /* Light backgrounds */
+  --color-primary-50: #f9fafb;       /* White alternative */
+
+  /* Accent Colors - More vibrant for dark mode */
+  --color-accent-primary: #10b981;   /* Emerald */
+  --color-accent-secondary: #06b6d4; /* Cyan */
+  --color-accent-tertiary: #f59e0b;  /* Amber */
+  --color-accent-danger: #ef4444;    /* Red */
+  --color-accent-purple: #8b5cf6;    /* Purple */
+  --color-accent-orange: #f97316;    /* Orange */
+
+  /* Background Variations */
+  --bg-primary: var(--color-primary-800);
+  --bg-secondary: var(--color-primary-700);
+  --bg-tertiary: var(--color-primary-600);
+  --bg-elevated: rgba(31, 41, 55, 0.8);
+  --bg-glass: rgba(17, 24, 39, 0.7);
+
+  /* Theme Defaults for Tailwind */
   --background: var(--color-primary-800);
   --foreground: var(--color-primary-50);
 }
+
 
 @theme inline {
   --color-background: var(--background);

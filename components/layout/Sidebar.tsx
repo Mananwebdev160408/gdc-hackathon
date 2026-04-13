@@ -52,7 +52,7 @@ export function Sidebar() {
           </div>
           {!isCollapsed && (
             <span className="text-xl font-bold tracking-tight text-white font-display uppercase italic">
-              DAP<span className="text-accent-primary">.Pro</span>
+              Lexic
             </span>
           )}
         </div>

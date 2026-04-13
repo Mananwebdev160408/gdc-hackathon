@@ -13,6 +13,8 @@ const buttonVariants = cva(
           "gradient-primary text-white shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/40",
         secondary:
           "border border-primary-500 bg-transparent text-primary-50 hover:bg-primary-700 hover:border-primary-400",
+        outline:
+          "border border-primary-500 bg-transparent text-primary-50 hover:bg-primary-700/50 hover:border-accent-primary/50",
         ghost: "bg-transparent text-primary-300 hover:bg-primary-700 hover:text-primary-50",
         danger: "bg-accent-danger text-white hover:bg-red-600 shadow-lg shadow-red-500/20",
       },

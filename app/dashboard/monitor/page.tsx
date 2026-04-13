@@ -91,54 +91,109 @@ export default function MonitorPage() {
         <p className="text-primary-400 mt-1">Autonomous agents searching global platforms for your protected media.</p>
       </motion.div>
 
-      {/* Active Scanners Grid */}
-      <div className="grid md:grid-cols-3 gap-6">
-        {scanners.map((scanner) => (
-          <motion.div key={scanner.platform} variants={itemVariants}>
-            <Card className="bg-primary-700/30 border-primary-600/50 hover:border-accent-primary/30 transition-all">
-              <CardHeader className="pb-2">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className={`p-2 rounded-lg bg-primary-800 ring-1 ring-primary-500`}>
-                      <scanner.icon className={`h-5 w-5 ${scanner.color}`} />
+      {/* Active Scanners & Live Terminal */}
+      <div className="grid lg:grid-cols-4 gap-6">
+        <div className="lg:col-span-3 grid md:grid-cols-3 gap-6">
+          {scanners.map((scanner) => (
+            <motion.div key={scanner.platform} variants={itemVariants}>
+              <Card className="bg-primary-700/30 border-primary-600/50 hover:border-accent-primary/30 transition-all">
+                <CardHeader className="pb-2">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className={`p-2 rounded-lg bg-primary-800 ring-1 ring-primary-500`}>
+                        <scanner.icon className={`h-5 w-5 ${scanner.color}`} />
+                      </div>
+                      <div>
+                        <CardTitle className="text-sm font-bold uppercase tracking-wider">{scanner.platform}</CardTitle>
+                        <CardDescription className="text-xs">
+                          {scanner.status === "Scanning" && <span className="text-accent-primary flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-accent-primary animate-pulse" /> Scanning...</span>}
+                          {scanner.status === "Active" && <span className="text-accent-secondary">Idle / Monitoring</span>}
+                          {scanner.status === "Paused" && <span className="text-primary-500">Service Paused</span>}
+                        </CardDescription>
+                      </div>
                     </div>
-                    <div>
-                      <CardTitle className="text-sm font-bold uppercase tracking-wider">{scanner.platform}</CardTitle>
-                      <CardDescription className="text-xs">
-                        {scanner.status === "Scanning" && <span className="text-accent-primary flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-accent-primary animate-pulse" /> Scanning...</span>}
-                        {scanner.status === "Active" && <span className="text-accent-secondary">Idle / Monitoring</span>}
-                        {scanner.status === "Paused" && <span className="text-primary-500">Service Paused</span>}
-                      </CardDescription>
+                    <Button variant="ghost" size="icon" className="h-8 w-8">
+                      {scanner.status === "Scanning" ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                    </Button>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-4 pt-4">
+                  <div className="space-y-1.5">
+                    <div className="flex justify-between text-[10px] font-mono uppercase tracking-widest">
+                      <span className="text-primary-400">Scan Progress</span>
+                      <span className="text-primary-50">{scanner.progress}%</span>
+                    </div>
+                    <Progress value={scanner.progress} className="h-2" />
+                  </div>
+                  
+                  <div className="grid grid-cols-2 gap-4 pt-2">
+                    <div className="space-y-0.5">
+                      <p className="text-[10px] text-primary-500 uppercase font-bold">Files Indexed</p>
+                      <p className="text-lg font-bold text-primary-50">{scanner.results}</p>
+                    </div>
+                    <div className="space-y-0.5">
+                      <p className="text-[10px] text-primary-500 uppercase font-bold">Matches Found</p>
+                      <p className={`text-lg font-bold ${scanner.matches > 0 ? "text-accent-danger" : "text-primary-500"}`}>{scanner.matches}</p>
                     </div>
                   </div>
-                  <Button variant="ghost" size="icon" className="h-8 w-8">
-                    {scanner.status === "Scanning" ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                  </Button>
-                </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Intelligence terminal */}
+        <motion.div variants={itemVariants} className="lg:col-span-1">
+           <Card className="bg-primary-900/80 border-primary-600/50 h-full flex flex-col font-mono overflow-hidden shadow-2xl relative">
+              <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-accent-primary/50 to-transparent" />
+              <CardHeader className="py-3 px-4 bg-primary-800/50 border-b border-primary-600/50">
+                 <div className="flex items-center gap-2">
+                    <div className="h-2 w-2 rounded-full bg-accent-primary animate-pulse" />
+                    <CardTitle className="text-[10px] uppercase tracking-widest text-primary-300 font-bold">Intelligence Terminal</CardTitle>
+                 </div>
               </CardHeader>
-              <CardContent className="space-y-4 pt-4">
-                <div className="space-y-1.5">
-                  <div className="flex justify-between text-[10px] font-mono uppercase tracking-widest">
-                    <span className="text-primary-400">Scan Progress</span>
-                    <span className="text-primary-50">{scanner.progress}%</span>
-                  </div>
-                  <Progress value={scanner.progress} className="h-2" />
-                </div>
-                
-                <div className="grid grid-cols-2 gap-4 pt-2">
-                  <div className="space-y-0.5">
-                    <p className="text-[10px] text-primary-500 uppercase font-bold">Files Indexed</p>
-                    <p className="text-lg font-bold text-primary-50">{scanner.results}</p>
-                  </div>
-                  <div className="space-y-0.5">
-                    <p className="text-[10px] text-primary-500 uppercase font-bold">Matches Found</p>
-                    <p className={`text-lg font-bold ${scanner.matches > 0 ? "text-accent-danger" : "text-primary-500"}`}>{scanner.matches}</p>
-                  </div>
-                </div>
+              <CardContent className="p-0 flex-1 flex flex-col min-h-[300px]">
+                 <div className="flex-1 p-4 text-[10px] leading-relaxed overflow-y-auto max-h-[400px] scrollbar-hide">
+                    <div className="space-y-3">
+                       <div className="p-2 bg-primary-800/30 rounded border border-primary-600/30">
+                          <span className="text-primary-500">[11:02:14]</span> <span className="text-accent-secondary uppercase">SYS_OK</span><br />
+                          <span className="text-primary-300">Scanning YouTube global shards...</span>
+                       </div>
+                       {[
+                         { t: "11:03:42", p: "IG", msg: "Visual fingerprint match detected", s: "CRITICAL" },
+                         { t: "11:04:12", p: "TW", msg: "Scanning node AP-EAST-1 connected", s: "INFO" },
+                         { t: "11:05:01", p: "YT", msg: "DMCA automation triggered: ID_882", s: "WARNING" },
+                         { t: "11:05:22", p: "IG", msg: "Hash collision found in CDN cache", s: "CRITICAL" },
+                       ].map((log, i) => (
+                         <div key={i} className="space-y-1">
+                            <div className="flex items-center gap-2">
+                               <span className="text-primary-500">[{log.t}]</span>
+                               <span className={cn(
+                                 "px-1 py-0.5 rounded text-[8px] font-bold",
+                                 log.s === 'CRITICAL' ? "bg-accent-danger/20 text-accent-danger" : 
+                                 log.s === 'WARNING' ? "bg-accent-tertiary/20 text-accent-tertiary" : "bg-primary-700 text-primary-300"
+                               )}>
+                                 {log.s}
+                               </span>
+                            </div>
+                            <p className="text-primary-100 pl-2 border-l border-primary-700 ml-1">{log.msg}</p>
+                         </div>
+                       ))}
+                       <div className="pt-2">
+                          <span className="text-accent-primary">root@lexic:~$</span>
+                          <span className="ml-2 h-4 w-1.5 bg-accent-primary inline-block animate-pulse align-middle" />
+                       </div>
+                    </div>
+                 </div>
+                 <div className="p-3 border-t border-primary-600/50 bg-primary-800/30">
+                    <div className="flex justify-between items-center text-[8px] uppercase tracking-tighter text-primary-500 font-bold">
+                       <span>Nodes: 142 Active</span>
+                       <span>Bps: 1.2 GB/s</span>
+                    </div>
+                 </div>
               </CardContent>
-            </Card>
-          </motion.div>
-        ))}
+           </Card>
+        </motion.div>
       </div>
 
       {/* Main Monitoring Tabs */}

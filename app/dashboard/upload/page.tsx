@@ -140,39 +140,83 @@ export default function UploadPage() {
             {currentStep === 1 && (
               <div className="flex-1 flex flex-col items-center justify-center p-12 space-y-8 h-full">
                 <div 
-                  className="w-full max-w-xl p-12 border-2 border-dashed border-primary-600 rounded-2xl hover:border-accent-primary/50 transition-all group cursor-pointer bg-primary-800/20 text-center flex flex-col items-center gap-4" 
+                  className={cn(
+                    "w-full max-w-xl p-12 border-2 border-dashed rounded-2xl transition-all group cursor-pointer relative overflow-hidden flex flex-col items-center gap-4",
+                    isUploading ? "border-accent-primary bg-accent-primary/5 ring-1 ring-accent-primary/20" : "border-primary-600 bg-primary-800/20 hover:border-accent-primary/50"
+                  )}
                   onClick={() => !isUploading && simulateUpload()}
                 >
-                  <div className="h-20 w-20 rounded-full bg-primary-800 border border-primary-600 flex items-center justify-center group-hover:scale-110 group-hover:border-accent-primary transition-all duration-500">
-                    {isUploading ? <Plus className="h-10 w-10 text-accent-primary animate-spin" /> : <UploadIcon className="h-10 w-10 text-primary-400 group-hover:text-accent-primary" />}
+                  {/* Scanning Animation */}
+                  {isUploading && (
+                    <motion.div 
+                      key="scan-line"
+                      initial={{ top: "-10%" }}
+                      animate={{ top: "110%" }}
+                      transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                      className="absolute inset-x-0 h-px bg-accent-primary/50 shadow-[0_0_15px_var(--color-accent-primary)] z-20 pointer-events-none"
+                    />
+                  )}
+                  
+                  {isUploading && (
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.05)_0%,transparent_70%)] animate-pulse pointer-events-none" />
+                  )}
+
+                  <div className={cn(
+                    "h-20 w-20 rounded-full bg-primary-800 border flex items-center justify-center transition-all duration-500 relative z-10",
+                    isUploading ? "border-accent-primary shadow-[0_0_20px_rgba(16,185,129,0.2)]" : "border-primary-600 group-hover:scale-110 group-hover:border-accent-primary"
+                  )}>
+                    {isUploading ? (
+                      <Radar className="h-10 w-10 text-accent-primary animate-spin" />
+                    ) : (
+                      <UploadIcon className="h-10 w-10 text-primary-400 group-hover:text-accent-primary" />
+                    )}
                   </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-primary-50 uppercase italic tracking-wider">Drag & Drop Media</h3>
-                    <p className="text-primary-400 text-xs mt-1 font-mono">SUPPORTED: MP4, MOV, JPG, PNG (MAX 500MB)</p>
+                  <div className="relative z-10">
+                    <h3 className="text-xl font-bold text-primary-50 uppercase italic tracking-wider">
+                      {isUploading ? "Processing Neural Fingerprint" : "Drag & Drop Media"}
+                    </h3>
+                    <p className="text-primary-400 text-xs mt-1 font-mono">
+                      {isUploading ? "ENHANCING CONTRAST & KEYFRAME EXTRACTION" : "SUPPORTED: MP4, MOV, JPG, PNG (MAX 500MB)"}
+                    </p>
                   </div>
-                  <Button variant="secondary" className="mt-4 px-8 py-6 rounded-xl font-bold uppercase tracking-widest text-[11px] border-primary-600">
-                    Browse Files
-                  </Button>
+                  {!isUploading && (
+                    <Button variant="secondary" className="mt-4 px-8 py-6 rounded-xl font-bold uppercase tracking-widest text-[11px] border-primary-600 relative z-10">
+                      Browse Files
+                    </Button>
+                  )}
                 </div>
+
                 {isUploading && (
-                  <div className="w-full max-w-xl space-y-3">
-                     <div className="flex justify-between text-[10px] font-mono font-bold">
-                        <span className="text-accent-primary uppercase tracking-[0.2em] animate-pulse">Hashing Media Stream...</span>
-                        <span className="text-primary-400">{uploadProgress}%</span>
+                  <div className="w-full max-w-xl space-y-4">
+                     <div className="flex justify-between items-end">
+                        <div className="space-y-1">
+                           <p className="text-[10px] font-mono font-bold text-accent-primary uppercase tracking-[0.2em] animate-pulse">
+                              {uploadProgress < 30 ? "Initializing Edge Node..." : 
+                               uploadProgress < 60 ? "Hashing Media Stream..." : 
+                               uploadProgress < 90 ? "Injecting Watermark..." : "Finalizing Registry..."}
+                           </p>
+                           <p className="text-[9px] text-primary-500 font-mono">NODE_ID: OB-SYNC-92 // LATENCY: 12ms</p>
+                        </div>
+                        <span className="text-lg font-mono font-bold text-white tracking-tighter">{uploadProgress}%</span>
                      </div>
-                     <Progress value={uploadProgress} className="h-1.5" />
+                     <Progress value={uploadProgress} className="h-2 rounded-full overflow-hidden bg-primary-800 border border-primary-700 shadow-inner" />
                   </div>
                 )}
+
                 <div className="grid grid-cols-2 gap-8 w-full max-w-xl mt-8 pt-8 border-t border-primary-600/30">
                    <div className="flex items-center gap-3">
-                      <div className="h-10 w-10 rounded bg-primary-800/50 flex items-center justify-center border border-primary-600"><Check className="h-5 w-5 text-accent-primary" /></div>
+                      <div className="h-10 w-10 rounded-lg bg-primary-800/50 flex items-center justify-center border border-primary-600 bg-gradient-to-br from-primary-800 to-primary-900 group-hover:border-accent-primary transition-colors">
+                        <Check className="h-5 w-5 text-accent-primary" />
+                      </div>
                       <div>
                         <p className="text-[10px] font-bold text-white uppercase tracking-tighter">Secure</p>
                         <p className="text-[10px] text-primary-500">End-to-end encrypted</p>
                       </div>
                    </div>
                    <div className="flex items-center gap-3">
-                      <div className="h-10 w-10 rounded bg-primary-800/50 flex items-center justify-center border border-primary-600"><Check className="h-5 w-5 text-accent-primary" /></div>
+                      <div className="h-10 w-10 rounded-lg bg-primary-800/50 flex items-center justify-center border border-primary-600 bg-gradient-to-br from-primary-800 to-primary-900 group-hover:border-accent-primary transition-colors">
+                        <Check className="h-5 w-5 text-accent-primary" />
+                      </div>
                       <div>
                         <p className="text-[10px] font-bold text-white uppercase tracking-tighter">Automated</p>
                         <p className="text-[10px] text-primary-500">AI fingerprinting active</p>

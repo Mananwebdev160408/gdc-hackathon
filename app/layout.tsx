@@ -16,9 +16,11 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "DAP.Pro | Digital Asset Protection",
+  title: "Lexic | Digital Asset Protection",
   description: "Next-gen sports media fingerprinting and rights enforcement platform.",
 };
+
+import { ThemeProvider } from "@/components/theme-provider";
 
 export default function RootLayout({
   children,
@@ -26,12 +28,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${notoSerif.variable} ${manrope.variable} dark`}>
-      <body className="min-h-full flex flex-col font-body bg-primary-900 text-white selection:bg-accent-primary/30">
-        <AppProvider>
-          {children}
-        </AppProvider>
+    <html lang="en" suppressHydrationWarning className={`${notoSerif.variable} ${manrope.variable}`}>
+      <body className="min-h-full flex flex-col font-body bg-background text-foreground selection:bg-accent-primary/30">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <AppProvider>
+            {children}
+          </AppProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
 }
+

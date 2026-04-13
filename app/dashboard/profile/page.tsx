@@ -109,7 +109,7 @@ export default function ProfilePage() {
                        <Label htmlFor="email" className="text-[10px] uppercase tracking-widest font-bold text-primary-400">Operational Email</Label>
                        <div className="relative">
                           <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-primary-500" />
-                          <Input id="email" defaultValue="alex@obsidianshield.io" className="pl-10 bg-primary-800/50 border-primary-600" />
+                          <Input id="email" defaultValue="alex@lexic.io" className="pl-10 bg-primary-800/50 border-primary-600" />
                        </div>
                     </div>
                     <div className="space-y-2">

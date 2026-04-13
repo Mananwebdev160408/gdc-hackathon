@@ -16,6 +16,16 @@ export interface Asset {
   thumbnail: string;
 }
 
+export interface Detection {
+  id: string;
+  timestamp: string;
+  platform: string;
+  similarity: number;
+  status: 'Critical' | 'Warning' | 'Info';
+  location: string;
+  assetTitle: string;
+}
+
 export interface Match {
   id: number;
   assetTitle: string;
@@ -29,9 +39,11 @@ export interface Match {
 interface AppContextType {
   assets: Asset[];
   matches: Match[];
+  detections: Detection[];
   addAsset: (asset: Omit<Asset, "id">) => void;
   removeAsset: (id: string) => void;
   notifications: number;
+  clearNotifications: () => void;
 }
 
 const AppContext = React.createContext<AppContextType | undefined>(undefined);
@@ -99,11 +111,41 @@ const initialMatches: Match[] = [
     time: "15 mins ago"
   }
 ];
+const initialDetections: Detection[] = [
+  {
+    id: "d1",
+    timestamp: "10:42:01",
+    platform: "Twitter",
+    similarity: 98.4,
+    status: 'Critical',
+    location: "EU-WEST",
+    assetTitle: "Super Bowl LVIII Winning Play"
+  },
+  {
+    id: "d2",
+    timestamp: "10:41:45",
+    platform: "Instagram",
+    similarity: 82.1,
+    status: 'Warning',
+    location: "US-EAST",
+    assetTitle: "Lakers vs Celtics - Q4 Highlights"
+  },
+  {
+    id: "d3",
+    timestamp: "10:40:12",
+    platform: "YouTube",
+    similarity: 45.3,
+    status: 'Info',
+    location: "ASIA-SOUTH",
+    assetTitle: "F1 Monaco Grand Prix Start"
+  }
+];
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [assets, setAssets] = React.useState<Asset[]>(initialAssets);
   const [matches] = React.useState<Match[]>(initialMatches);
-  const [notifications] = React.useState(3);
+  const [detections] = React.useState<Detection[]>(initialDetections);
+  const [notifications, setNotifications] = React.useState(3);
 
   const addAsset = (newAsset: Omit<Asset, "id">) => {
     const asset: Asset = {
@@ -117,8 +159,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setAssets(prev => prev.filter(a => a.id !== id));
   };
 
+  const clearNotifications = () => setNotifications(0);
+
   return (
-    <AppContext.Provider value={{ assets, matches, addAsset, removeAsset, notifications }}>
+    <AppContext.Provider value={{ 
+      assets, 
+      matches, 
+      detections, 
+      addAsset, 
+      removeAsset, 
+      notifications,
+      clearNotifications 
+    }}>
       {children}
     </AppContext.Provider>
   );
