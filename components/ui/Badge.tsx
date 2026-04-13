@@ -8,18 +8,18 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          "border-transparent bg-primary-600 text-primary-50 hover:bg-primary-500",
+          "border-transparent bg-muted text-muted-foreground",
         success:
-          "border-transparent bg-accent-primary/20 text-accent-primary border border-accent-primary/50",
+          "bg-accent-primary/10 text-accent-primary border border-accent-primary/20",
         info:
-          "border-transparent bg-accent-secondary/20 text-accent-secondary border border-accent-secondary/50",
+          "bg-accent-secondary/10 text-accent-secondary border border-accent-secondary/20",
         warning:
-          "border-transparent bg-accent-tertiary/20 text-accent-tertiary border border-accent-tertiary/50",
+          "bg-accent-tertiary/10 text-accent-tertiary border border-accent-tertiary/20",
         danger:
-          "border-transparent bg-accent-danger/20 text-accent-danger border border-accent-danger/50",
-        outline: "text-primary-50 border border-primary-500",
+          "bg-accent-danger/10 text-accent-danger border border-accent-danger/20",
+        outline: "text-foreground border border-border",
         premium:
-          "border-transparent bg-accent-purple/20 text-accent-purple border border-accent-purple/50",
+          "bg-accent-secondary/10 text-accent-secondary border border-accent-secondary/30 font-bold uppercase tracking-widest text-[10px]",
       },
     },
     defaultVariants: {
