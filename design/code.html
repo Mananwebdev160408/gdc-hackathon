@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Obsidian Shield | Digital Asset Protection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700;900&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#591bdc",
+                        "tertiary-container": "#fc3c00",
+                        "surface-bright": "#2a2c30",
+                        "on-secondary-fixed": "#3b00a0",
+                        "surface-dim": "#0d0e11",
+                        "on-error-container": "#ffa8a3",
+                        "on-primary-fixed": "#003840",
+                        "outline-variant": "#47484b",
+                        "on-primary-fixed-variant": "#005762",
+                        "on-tertiary-fixed-variant": "#721600",
+                        "primary-container": "#00e3fd",
+                        "secondary-container": "#591adc",
+                        "on-primary": "#005762",
+                        "primary-dim": "#00d4ec",
+                        "surface-tint": "#81ecff",
+                        "on-primary-container": "#004d57",
+                        "tertiary-dim": "#dc3300",
+                        "on-tertiary-container": "#000000",
+                        "on-background": "#ebeaee",
+                        "surface-container-low": "#121316",
+                        "surface-container-lowest": "#000000",
+                        "surface-variant": "#24262a",
+                        "secondary": "#a68cff",
+                        "outline": "#757578",
+                        "background": "#0d0e11",
+                        "on-surface-variant": "#ababae",
+                        "secondary-fixed-dim": "#cabaff",
+                        "tertiary": "#ff7350",
+                        "error-dim": "#d7383b",
+                        "tertiary-fixed": "#ff9479",
+                        "inverse-on-surface": "#545558",
+                        "on-tertiary-fixed": "#360600",
+                        "primary-fixed": "#00e3fd",
+                        "error-container": "#9f0519",
+                        "secondary-fixed": "#d8caff",
+                        "tertiary-fixed-dim": "#ff7d5c",
+                        "secondary-dim": "#7e51ff",
+                        "primary": "#81ecff",
+                        "surface-container-high": "#1e2023",
+                        "on-error": "#490006",
+                        "surface-container": "#181a1d",
+                        "on-surface": "#ebeaee",
+                        "surface": "#0d0e11",
+                        "on-tertiary": "#440900",
+                        "inverse-primary": "#006976",
+                        "surface-container-highest": "#24262a",
+                        "on-secondary-container": "#e4daff",
+                        "primary-fixed-dim": "#00d4ec",
+                        "inverse-surface": "#faf9fc",
+                        "on-secondary": "#25006b",
+                        "error": "#ff716c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Noto Serif"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0d0e11;
+            color: #ebeaee;
+            font-family: 'Manrope', sans-serif;
+            overflow-x: hidden;
+        }
+        .noto-serif { font-family: 'Noto Serif', serif; }
+        .glass-panel {
+            background: rgba(30, 32, 35, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, rgba(129, 236, 255, 0.1), transparent 50%),
+                        radial-gradient(circle at bottom left, rgba(166, 140, 255, 0.05), transparent 50%);
+        }
+        .action-gradient {
+            background: linear-gradient(135deg, #81ecff 0%, #00e3fd 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#0d0e11]/80 backdrop-blur-xl bg-gradient-to-b from-[#1e2023]/20 to-transparent shadow-[0px_4px_40px_rgba(0,0,0,0.4)]">
+<div class="flex justify-between items-center px-8 py-5 max-w-screen-2xl mx-auto">
+<div class="text-2xl font-['Noto_Serif'] font-black text-[#ebeaee] tracking-tighter">Obsidian Shield</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-[#81ecff] border-b-2 border-[#81ecff] pb-1 font-['Manrope'] font-medium hover:text-[#81ecff] transition-colors duration-300" href="#">Solution</a>
+<a class="text-[#ebeaee]/70 font-['Manrope'] font-medium hover:text-[#81ecff] transition-colors duration-300" href="#">Features</a>
+<a class="text-[#ebeaee]/70 font-['Manrope'] font-medium hover:text-[#81ecff] transition-colors duration-300" href="#">Pricing</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-[#ebeaee]/70 font-['Manrope'] font-semibold hover:text-[#81ecff] transition-colors duration-300">Sign In</button>
+<button class="action-gradient text-on-primary font-['Manrope'] font-extrabold px-6 py-2.5 rounded-md active:scale-95 transition-transform">Request Access</button>
+</div>
+</div>
+</nav>
+<main class="pt-24">
+<!-- Hero Section -->
+<section class="relative hero-gradient min-h-[921px] flex flex-col items-center justify-center text-center px-6 overflow-hidden">
+<div class="max-w-4xl z-10">
+<h1 class="text-5xl md:text-7xl noto-serif font-black tracking-tight mb-6 leading-tight">
+                    The <span class="text-primary">Obsidian Shield</span>: Bulletproof Protection for Your Sports Media Assets
+                </h1>
+<p class="text-lg md:text-xl text-on-surface-variant font-body max-w-2xl mx-auto mb-10 leading-relaxed">
+                    AI-powered media fingerprinting and real-time detection to stop leaks before they spread across the digital arena.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="action-gradient text-on-primary font-bold text-lg px-8 py-4 rounded-xl shadow-lg shadow-primary/20">Request Access</button>
+<button class="bg-surface-container-high text-on-surface font-bold text-lg px-8 py-4 rounded-xl border border-outline-variant/30 hover:bg-surface-container-highest transition-colors">Watch Demo</button>
+</div>
+</div>
+<!-- Dashboard Mockup Reference Style -->
+<div class="mt-20 relative w-full max-w-6xl mx-auto">
+<div class="absolute -top-20 left-1/2 -translate-x-1/2 w-[120%] h-[120%] bg-primary/5 blur-[120px] rounded-full"></div>
+<div class="relative glass-panel rounded-2xl border border-outline-variant/20 p-4 shadow-2xl">
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/10">
+<img class="w-full h-auto opacity-90" data-alt="Dark high-tech data dashboard with glowing teal line charts and futuristic interface elements on a black background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyrhlSOatgt9zANgvFv_A5zhsB-XyjmEdl9nKAnwfxsJMDiJcG83cv6O4YEwn8L5w8oKtP1V-EpbKAfabaONNPZDX7NeY1CETFL-frhg17NPV-z-yFgVgpDweZfzPGboni2xpliZdvNXPlX-7MwMy07kYQuXGdGbotrXj_BTKmxULc-ck8ZTOqI9MD6L9YbSIc4wN_ZWoT1q-13nHSnfi8HeYb6N5d8gyBnxW2GFM0scD3BppzJShol3L-hLk2319_YslhykIJ-zcu"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Section: Bento Grid -->
+<section class="py-24 px-6 max-w-7xl mx-auto">
+<div class="mb-16">
+<h2 class="text-3xl md:text-5xl noto-serif font-bold mb-4">Core Technology</h2>
+<div class="w-20 h-1 bg-primary rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Large Featured Card -->
+<div class="md:col-span-2 bg-surface-container-low rounded-3xl p-8 flex flex-col justify-between min-h-[400px] border border-outline-variant/5">
+<div>
+<div class="w-12 h-12 bg-primary/10 flex items-center justify-center rounded-xl mb-6">
+<span class="material-symbols-outlined text-primary text-3xl">fingerprint</span>
+</div>
+<h3 class="text-3xl noto-serif font-bold mb-4">AI Media Fingerprinting</h3>
+<p class="text-on-surface-variant text-lg leading-relaxed max-w-md">
+                            Generate unique neural hashes that survive aggressive crops, aspect ratio changes, and heavy re-compression filters.
+                        </p>
+</div>
+<div class="mt-8 flex gap-2">
+<span class="bg-secondary-container/20 text-secondary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Advanced AI</span>
+<span class="bg-primary-container/10 text-primary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Proprietary</span>
+</div>
+</div>
+<!-- Small Card 1 -->
+<div class="bg-surface-container-high rounded-3xl p-8 flex flex-col border border-outline-variant/5">
+<div class="w-12 h-12 bg-secondary/10 flex items-center justify-center rounded-xl mb-6">
+<span class="material-symbols-outlined text-secondary text-3xl">hub</span>
+</div>
+<h3 class="text-2xl noto-serif font-bold mb-4">Real-Time Web Scraper</h3>
+<p class="text-on-surface-variant leading-relaxed">
+                        Instant scanning across global platforms including YouTube, IG, Twitter, and private telegram channels.
+                    </p>
+</div>
+<!-- Small Card 2 -->
+<div class="bg-surface-container-high rounded-3xl p-8 flex flex-col border border-outline-variant/5">
+<div class="w-12 h-12 bg-tertiary/10 flex items-center justify-center rounded-xl mb-6">
+<span class="material-symbols-outlined text-tertiary text-3xl">database</span>
+</div>
+<h3 class="text-2xl noto-serif font-bold mb-4">Blockchain Registry</h3>
+<p class="text-on-surface-variant leading-relaxed">
+                        Immutable proof of ownership recorded on-chain with automated smart licensing protocols.
+                    </p>
+</div>
+<!-- Long Feature Card -->
+<div class="md:col-span-2 relative group overflow-hidden bg-surface-container-low rounded-3xl min-h-[300px] border border-outline-variant/5">
+<div class="absolute inset-0 opacity-20 group-hover:opacity-30 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="Dramatic wide shot of a professional sports stadium at night under bright floodlights with a sense of immense scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDx6MuZ8XuswpJosur5w7XXYhE1cFcLUjf6fimmPVr72Hjp2Ck1rkb-ZDf4OtGjenWYyKoN6A7036DJFaJwrgF_ahQVSDhzC8eYC3B9XR1RmYQn1om2nNiNpOOgvjkNuEiHepVScUqOlNheW2KE3fbRu4-4citrE-A0DRIB8kBo-_7JEb-FlDZhqi6k_kWGzs_iQ-CbNbs4BvsjTLyahJdg3SXQR1d8KlPACZzbrFJr6jOG9-3myVy-6plxynH7pkOkqFKDIk6BVHK"/>
+</div>
+<div class="relative p-8 flex flex-col justify-end h-full bg-gradient-to-t from-background to-transparent">
+<h3 class="text-3xl noto-serif font-bold mb-2">Built for the Stadium Intensity</h3>
+<p class="text-on-surface-variant max-w-lg">Scale with your demand. Whether it's the Super Bowl or a local derby, we protect every frame in milliseconds.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Dashboard Preview Section -->
+<section class="py-24 bg-surface-container-lowest overflow-hidden">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div>
+<span class="text-primary font-bold tracking-widest uppercase text-sm mb-4 block">Command Center</span>
+<h2 class="text-4xl md:text-5xl noto-serif font-bold mb-6">Intelligence at Your Fingertips</h2>
+<p class="text-on-surface-variant text-lg mb-8 leading-relaxed">
+                            Monitor unauthorized distributions via our Virality Map. Identify hotspots of leaked content and trigger automated takedowns from a single dashboard.
+                        </p>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="shrink-0 w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Virality Heatmaps</h4>
+<p class="text-sm text-on-surface-variant">Trace exactly where your content originated and how it's spreading.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="shrink-0 w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-sm">notifications_active</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Unauthorized Upload Flags</h4>
+<p class="text-sm text-on-surface-variant">Instant alerts when protected assets appear on unauthorized domains.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -right-20 -top-20 w-96 h-96 bg-secondary/10 blur-[100px] rounded-full"></div>
+<div class="glass-panel rounded-2xl border border-outline-variant/30 p-2 shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-500">
+<img class="rounded-xl" data-alt="Futuristic dashboard display with glowing world map showing content distribution nodes and security alerts" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4JfbdAmKD3D3qyJ8TQlqp9jf9_4EdPiHsDxqU5XbYFtyOOcGIml16ehs2SuS6n_c1kcOeRAj55H6RteaJhxDzFjqqMnPphnMe3l3Bc3p_nFmcVJmzNRxRaCHxBf8iOqLJ1hKh8p8pR50Wq8dHy4_m_bwjT5udSf106YkmLMu5H0YU9P4mtUMpMqq1VH4otsIoihL6kpL7JccWXLv8mNEeN_WeAz-kxPtp27DAIEDE8sK8NbD4PthVC-4mHTbAaM_8VFUJL2LvfjrU"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Takedown & Watermarking Section -->
+<section class="py-24 px-6 max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="bg-surface-container-high p-10 rounded-[2rem] flex flex-col gap-6 group hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined text-primary text-5xl group-hover:scale-110 transition-transform">gavel</span>
+<h3 class="text-3xl noto-serif font-bold">Automated Takedown System</h3>
+<p class="text-on-surface-variant text-lg">
+                        Legal notices sent in seconds. Our API connects directly to major platform copyright portals, turning a 4-hour manual process into a single click.
+                    </p>
+<a class="text-primary font-bold flex items-center gap-2 group-hover:translate-x-2 transition-transform" href="#">
+                        Explore Legal API <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+<div class="bg-surface-container-high p-10 rounded-[2rem] flex flex-col gap-6 group hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined text-secondary text-5xl group-hover:scale-110 transition-transform">water_drop</span>
+<h3 class="text-3xl noto-serif font-bold">Invisible Watermarking</h3>
+<p class="text-on-surface-variant text-lg">
+                        Embed imperceptible data directly into the video stream. Survives screengrabs, re-encoding, and even aggressive pixel warping.
+                    </p>
+<a class="text-secondary font-bold flex items-center gap-2 group-hover:translate-x-2 transition-transform" href="#">
+                        Technical Specs <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Trust Section -->
+<section class="py-20 bg-surface-container-low/50">
+<div class="max-w-7xl mx-auto px-6 text-center">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<div>
+<div class="text-5xl noto-serif font-black text-primary mb-2">99.9%</div>
+<p class="font-body text-on-surface-variant font-bold uppercase tracking-widest text-sm">Detection Accuracy</p>
+</div>
+<div>
+<div class="text-5xl noto-serif font-black text-secondary mb-2">&lt; 300ms</div>
+<p class="font-body text-on-surface-variant font-bold uppercase tracking-widest text-sm">Response Time</p>
+</div>
+<div>
+<div class="text-5xl noto-serif font-black text-primary mb-2">24/7</div>
+<p class="font-body text-on-surface-variant font-bold uppercase tracking-widest text-sm">AI Vigilance</p>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-24 px-6 max-w-3xl mx-auto">
+<h2 class="text-4xl noto-serif font-bold text-center mb-16">Frequently Asked Questions</h2>
+<div class="space-y-4">
+<div class="bg-surface-container rounded-2xl p-6 border border-outline-variant/10">
+<h4 class="font-bold text-lg mb-2 flex justify-between items-center">
+                        How fast is the detection?
+                        <span class="material-symbols-outlined text-primary">expand_more</span>
+</h4>
+<p class="text-on-surface-variant">Our AI engines scan millions of hours of content across social platforms in near real-time, typically flagging unauthorized uploads within seconds of appearing.</p>
+</div>
+<div class="bg-surface-container rounded-2xl p-6 border border-outline-variant/10">
+<h4 class="font-bold text-lg mb-2 flex justify-between items-center">
+                        Does it detect cropped or edited footage?
+                        <span class="material-symbols-outlined text-primary">expand_more</span>
+</h4>
+<p class="text-on-surface-variant">Yes. Our neural fingerprinting is specifically trained to recognize content even when it has been cropped to 1:1, mirrored, color-graded, or significantly compressed.</p>
+</div>
+<div class="bg-surface-container rounded-2xl p-6 border border-outline-variant/10">
+<h4 class="font-bold text-lg mb-2 flex justify-between items-center">
+                        Which platforms are supported?
+                        <span class="material-symbols-outlined text-primary">expand_more</span>
+</h4>
+<p class="text-on-surface-variant">We support all major sports distribution platforms including YouTube, Instagram, X (Twitter), TikTok, Facebook, and various broadcast piracy networks.</p>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-24 px-6">
+<div class="max-w-5xl mx-auto relative overflow-hidden rounded-[3rem] p-12 md:p-20 text-center">
+<div class="absolute inset-0 bg-surface-container-highest opacity-80"></div>
+<div class="absolute inset-0 action-gradient opacity-10"></div>
+<div class="relative z-10">
+<h2 class="text-4xl md:text-6xl noto-serif font-black mb-8 leading-tight">Secure Your Legacy. <br/>Start Protecting Your Assets Today.</h2>
+<p class="text-xl text-on-surface-variant mb-12 max-w-2xl mx-auto">Join the world's leading sports media organizations in securing their most valuable digital properties.</p>
+<button class="action-gradient text-on-primary font-black text-xl px-12 py-5 rounded-2xl shadow-2xl hover:scale-105 transition-transform">Get Started Now</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-[#1e2023]/30 bg-[#0d0e11]">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 px-12 py-16 max-w-7xl mx-auto">
+<div>
+<div class="text-xl font-['Noto_Serif'] font-bold text-[#ebeaee] mb-6">Obsidian Shield</div>
+<p class="text-[#ebeaee]/50 text-sm font-['Manrope']">Securing the future of sports media assets through elite AI intelligence.</p>
+</div>
+<div>
+<h5 class="text-[#81ecff] font-bold mb-4">Product</h5>
+<ul class="space-y-2">
+<li><a class="text-[#ebeaee]/50 hover:text-[#a68cff] transition-colors duration-200 text-sm" href="#">Features</a></li>
+<li><a class="text-[#ebeaee]/50 hover:text-[#a68cff] transition-colors duration-200 text-sm" href="#">Security</a></li>
+<li><a class="text-[#ebeaee]/50 hover:text-[#a68cff] transition-colors duration-200 text-sm" href="#">Pricing</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-[#81ecff] font-bold mb-4">Company</h5>
+<ul class="space-y-2">
+<li><a class="text-[#ebeaee]/50 hover:text-[#a68cff] transition-colors duration-200 text-sm" href="#">About</a></li>
+<li><a class="text-[#ebeaee]/50 hover:text-[#a68cff] transition-colors duration-200 text-sm" href="#">Press</a></li>
+<li><a class="text-[#ebeaee]/50 hover:text-[#a68cff] transition-colors duration-200 text-sm" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-[#81ecff] font-bold mb-4">Legal</h5>
+<ul class="space-y-2">
+<li><a class="text-[#ebeaee]/50 hover:text-[#a68cff] transition-colors duration-200 text-sm" href="#">Privacy</a></li>
+<li><a class="text-[#ebeaee]/50 hover:text-[#a68cff] transition-colors duration-200 text-sm" href="#">Terms</a></li>
+<li><a class="text-[#ebeaee]/50 hover:text-[#a68cff] transition-colors duration-200 text-sm" href="#">Compliance</a></li>
+</ul>
+</div>
+</div>
+<div class="px-12 py-8 border-t border-[#1e2023]/10 max-w-7xl mx-auto flex justify-between items-center text-xs text-[#ebeaee]/30 font-['Manrope']">
+<span>© 2024 Obsidian Shield. All Rights Reserved.</span>
+<div class="flex gap-4">
+<a class="hover:text-primary transition-colors" href="#">Twitter</a>
+<a class="hover:text-primary transition-colors" href="#">LinkedIn</a>
+</div>
+</div>
+</footer>
+</body></html>

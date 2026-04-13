@@ -1,26 +1,138 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primary Colors */
+  --color-primary-900: #0c1222;      /* Deepest background */
+  --color-primary-800: #111827;     /* Main background */
+  --color-primary-700: #1f2937;     /* Card backgrounds */
+  --color-primary-600: #374151;     /* Elevated surfaces */
+  --color-primary-500: #4b5563;    /* Borders, dividers */
+  --color-primary-400: #6b7280;     /* Secondary text */
+  --color-primary-300: #9ca3af;     /* Placeholder text */
+  --color-primary-200: #d1d5db;     /* Disabled states */
+  --color-primary-100: #f3f4f6;      /* Light backgrounds */
+  --color-primary-50: #f9fafb;      /* White alternative */
+
+  /* Accent Colors - Sports Theme */
+  --color-accent-primary: #10b981;   /* Emerald - Success, active states */
+  --color-accent-secondary: #06b6d4; /* Cyan - Links, info */
+  --color-accent-tertiary: #f59e0b;  /* Amber - Warnings, pending */
+  --color-accent-danger: #ef4444;    /* Red - Errors, critical */
+  --color-accent-purple: #8b5cf6;    /* Purple - Analytics, premium */
+  --color-accent-orange: #f97316;   /* Orange - Highlights, alerts */
+
+  /* Semantic Colors */
+  --color-success: var(--color-accent-primary);
+  --color-warning: var(--color-accent-tertiary);
+  --color-error: var(--color-accent-danger);
+  --color-info: var(--color-accent-secondary);
+  --color-premium: var(--color-accent-purple);
+
+  /* Background Variations */
+  --bg-primary: var(--color-primary-800);
+  --bg-secondary: var(--color-primary-700);
+  --bg-tertiary: var(--color-primary-600);
+  --bg-elevated: rgba(31, 41, 55, 0.8);
+  --bg-glass: rgba(17, 24, 39, 0.7);
+
+  /* Spacing System (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* Layout Spacing */
+  --layout-xs: 0.5rem;
+  --layout-sm: 1rem;
+  --layout-md: 1.5rem;
+  --layout-lg: 2rem;
+  --layout-xl: 3rem;
+  --layout-2xl: 4rem;
+
+  /* Theme Defaults for Tailwind */
+  --background: var(--color-primary-800);
+  --foreground: var(--color-primary-50);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-primary-900: var(--color-primary-900);
+  --color-primary-800: var(--color-primary-800);
+  --color-primary-700: var(--color-primary-700);
+  --color-primary-600: var(--color-primary-600);
+  --color-primary-500: var(--color-primary-500);
+  --color-primary-400: var(--color-primary-400);
+  --color-primary-300: var(--color-primary-300);
+  --color-accent-primary: var(--color-accent-primary);
+  --color-accent-secondary: var(--color-accent-secondary);
+  --color-accent-tertiary: var(--color-accent-tertiary);
+  --color-accent-danger: var(--color-accent-danger);
+  --color-accent-purple: var(--color-accent-purple);
+  --color-accent-orange: var(--color-accent-orange);
+  
+  --font-display: var(--font-noto-serif);
+  --font-body: var(--font-manrope);
+  --font-mono: var(--font-jetbrains-mono);
+  
+  --radius-xl: 12px;
+  --radius-2xl: 24px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-primary);
+  color: var(--color-primary-50);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-noto-serif), serif;
+}
+
+/* Custom Utilities */
+.glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gradient-primary {
+  background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+}
+
+.gradient-card {
+  background: linear-gradient(180deg, #1f2937 0%, #111827 100%);
+}
+
+.text-gradient {
+  display: inline-block;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+.glow-emerald {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.15);
+}
+
+/* Animations */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.animate-fadeIn { animation: fadeIn 0.5s ease-out; }
+.animate-fadeInUp { animation: fadeInUp 0.5s ease-out; }
